@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你说我的爱像溃疡 @WAchAuf</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+body {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: #000000;
+  color: #e7e9ea;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 0;
+}
+.page-title { text-align: center; margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: .12em; }
+.page-sub { text-align: center; margin: 0 0 26px; font-size: 12px; color: #6b7280; letter-spacing: .08em; }
+/* 视图切换 */
+.censy-view { width: 100%; height: 100vh; }
+.censy-view.hidden { display: none !important; }
+/* 返回按钮 */
+.censy-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--Z_PROF_BORDER);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  color: #e7e9ea;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s ease;
+}
+.censy-back-btn:hover { background: rgba(255,255,255,0.12); }
+.censy-back-btn svg { fill: #e7e9ea; width: 16px; height: 16px; }
+/* 时间线里可点击跳转的头像 */
+.censy-click-avatar { cursor: pointer; }
+.output-panel {
+  max-width: 720px;
+  margin: 30px auto 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.output-title { font-size: 12px; color: #8b9199; letter-spacing: .1em; margin-bottom: 8px; }
+.output-panel textarea {
+  width: 100%;
+  height: 92px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.45);
+  color: #d7dde3;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  outline: none;
+}
+
+/* ===== 个人主页组件样式 ===== */
+#censy-x-profile-v6{ width: 100%; height: 100vh; margin: 0; position: relative; overflow: hidden; border-radius: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --Z_PROF_BG: #000000; --Z_PROF_TEXT: #e7e9ea; --Z_PROF_MUTED: #71767b; --Z_PROF_BORDER: #2f3336; --Z_PROF_BLUE: #1d9bf0; --Z_PROF_HOVER: rgba(255, 255, 255, 0.05); background-color: var(--Z_PROF_BG); color: var(--Z_PROF_TEXT); border: none; box-shadow: none; display: flex; flex-direction: column; }#censy-x-profile-v6 .Tuan_scroll_area{ flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }#censy-x-profile-v6 .Tuan_scroll_area::-webkit-scrollbar{ display: none; }#censy-x-profile-v6 .Sx_Header_Bg{ width: 100%; height: 110px; background-size: cover; background-position: center; background-color: #333; position: relative; }#censy-x-profile-v6 .Sx_Menu_Wrap{ position: absolute; top: 12px; right: 12px; z-index: 20; }#censy-x-profile-v6 .Sx_Menu_Btn{ width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; cursor: pointer; }#censy-x-profile-v6 .Sx_Menu_Btn svg{ fill: #fff; width: 20px; height: 20px; }#censy-x-profile-v6 .Z_Menu_Dropdown{ position: absolute; top: 40px; right: 0; background: var(--Z_PROF_BG); border: 1px solid var(--Z_PROF_BORDER); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 20; display: none; flex-direction: column; min-width: 180px; max-width: 220px; max-height: 70vh; overflow-y: auto; overflow-x: hidden; }#censy-x-profile-v6 .Z_Menu_Dropdown::-webkit-scrollbar{ width: 4px; }#censy-x-profile-v6 .Z_Menu_Dropdown::-webkit-scrollbar-thumb{ background: var(--Z_PROF_BORDER); border-radius: 2px; }#censy-x-profile-v6 .Z_Menu_Item{ padding: 12px 16px; cursor: pointer; border-bottom: 1px solid var(--Z_PROF_BORDER); display: flex; align-items: flex-start; gap: 8px; color: var(--Z_PROF_TEXT); }#censy-x-profile-v6 .Z_Menu_Item:last-child{ border-bottom: none; }#censy-x-profile-v6 .Z_Menu_Item:hover{ background: var(--Z_PROF_HOVER); }#censy-x-profile-v6 .Z_Menu_Avatar{ width: 30px; height: 30px; border-radius: 50%; background-color: var(--Z_PROF_BORDER); background-size: cover; background-position: center; flex-shrink: 0; }#censy-x-profile-v6 .Z_Menu_Text{ flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }#censy-x-profile-v6 .Z_Menu_Name{ font-size: 14px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-profile-v6 .Z_Menu_Handle{ font-size: 12px; color: var(--Z_PROF_MUTED); word-break: break-all; margin-top: 2px; }#censy-x-profile-v6 .Sx_Profile_Info{ padding: 12px; position: relative; border-bottom: 1px solid var(--Z_PROF_BORDER); }#censy-x-profile-v6 .Sx_Avatar_Wrap{ width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--Z_PROF_BG); background-size: cover; background-position: center; background-color: #555; position: absolute; top: -32px; left: 12px; }#censy-x-profile-v6 .Sx_Action_Row{ display: flex; justify-content: flex-end; height: 36px; margin-bottom: 8px; }#censy-x-profile-v6 .Sx_Edit_Btn{ padding: 0 16px; height: 32px; border-radius: 999px; font-weight: bold; font-size: 13px; border: 1px solid var(--Z_PROF_MUTED); background: transparent; color: var(--Z_PROF_TEXT); cursor: pointer; display: flex; align-items: center; justify-content: center; }#censy-x-profile-v6 .Sx_Name_Block{ margin-bottom: 8px; }#censy-x-profile-v6 .Sx_Name{ font-weight: bold; font-size: 18px; line-height: 1.2; display: flex; align-items: center; gap: 4px; }#censy-x-profile-v6 .Sx_Handle{ color: var(--Z_PROF_MUTED); font-size: 13px; }#censy-x-profile-v6 .Sx_Bio{ font-size: 13px; line-height: 1.4; margin-bottom: 10px; white-space: pre-wrap; }#censy-x-profile-v6 .Sx_Meta_Row{ display: flex; flex-wrap: wrap; gap: 12px; color: var(--Z_PROF_MUTED); font-size: 12px; margin-bottom: 10px; }#censy-x-profile-v6 .Sx_Meta_Item{ display: flex; align-items: center; gap: 4px; }#censy-x-profile-v6 .Sx_Meta_Item svg{ fill: var(--Z_PROF_MUTED); width: 14px; height: 14px; }#censy-x-profile-v6 .Sx_Stats{ display: flex; gap: 16px; font-size: 13px; color: var(--Z_PROF_MUTED); }#censy-x-profile-v6 .Sx_Stats strong{ color: var(--Z_PROF_TEXT); font-weight: bold; }#censy-x-profile-v6 .Mg_Post_List{ display: flex; flex-direction: column; padding-bottom: 20px;}#censy-x-profile-v6 .Mg_Post_Wrapper{ border-bottom: 1px solid var(--Z_PROF_BORDER); }#censy-x-profile-v6 .Mg_Post{ padding: 12px; display: flex; gap: 10px; }#censy-x-profile-v6 .Mg_Post_Avatar{ width: 36px; height: 36px; border-radius: 50%; background-size: cover; background-position: center; flex-shrink: 0; background-color: #555; }#censy-x-profile-v6 .Mg_Post_Body{ flex: 1; min-width: 0; }#censy-x-profile-v6 .Mg_Post_Header{ display: flex; align-items: baseline; gap: 4px; margin-bottom: 2px; }#censy-x-profile-v6 .Mg_Post_Name{ font-weight: bold; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-profile-v6 .Mg_Post_Handle{ color: var(--Z_PROF_MUTED); font-size: 13px; }#censy-x-profile-v6 .Mg_Post_Text{ font-size: 14px; line-height: 1.4; margin-bottom: 8px; word-break: break-word; white-space: pre-wrap; }#censy-x-profile-v6 .Mg_Post_Media{ margin-bottom: 8px; }#censy-x-profile-v6 .Mg_Media_Img{ width: 100%; min-height: 120px; border-radius: 12px; border: 1px solid var(--Z_PROF_BORDER); background: var(--Z_PROF_HOVER); display: flex; justify-content: center; align-items: center; color: var(--Z_PROF_BLUE); font-size: 13px; font-weight: bold; padding: 16px; box-sizing: border-box; text-align: center; }#censy-x-profile-v6 .Mg_Media_Link{ border: 1px solid var(--Z_PROF_BORDER); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; }#censy-x-profile-v6 .Mg_Link_Img{ height: 100px; background: var(--Z_PROF_HOVER); display: flex; justify-content: center; align-items: center; border-bottom: 1px solid var(--Z_PROF_BORDER); }#censy-x-profile-v6 .Mg_Link_Img svg{ fill: var(--Z_PROF_MUTED); width: 32px; height: 32px; }#censy-x-profile-v6 .Mg_Link_Info{ padding: 8px; background: var(--Z_PROF_BG); }#censy-x-profile-v6 .Mg_Link_Title{ font-size: 13px; color: var(--Z_PROF_TEXT); font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-profile-v6 .Mg_Link_Desc{ font-size: 12px; color: var(--Z_PROF_MUTED); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }#censy-x-profile-v6 .Mg_Media_Music{ border: 1px solid var(--Z_PROF_BORDER); border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 10px; background: var(--Z_PROF_HOVER); }#censy-x-profile-v6 .Mg_Music_Cover{ width: 48px; height: 48px; border-radius: 8px; background: #333; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }#censy-x-profile-v6 .Mg_Music_Cover svg{ fill: #fff; width: 24px; height: 24px; }#censy-x-profile-v6 .Mg_Music_Info{ flex: 1; min-width: 0; }#censy-x-profile-v6 .Mg_Music_Title{ font-size: 13px; font-weight: bold; color: var(--Z_PROF_TEXT); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-profile-v6 .Mg_Music_Artist{ font-size: 12px; color: var(--Z_PROF_MUTED); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-profile-v6 .Mg_Music_Play{ width: 28px; height: 28px; border-radius: 50%; background: var(--Z_PROF_BLUE); display: flex; justify-content: center; align-items: center; flex-shrink: 0; }#censy-x-profile-v6 .Mg_Music_Play svg{ fill: #fff; width: 14px; height: 14px; margin-left: 2px; }#censy-x-profile-v6 .Mg_Post_Actions{ display: flex; justify-content: space-between; color: var(--Z_PROF_MUTED); max-width: 240px; }#censy-x-profile-v6 .Mg_Action_Icon{ display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }#censy-x-profile-v6 .Mg_Action_Icon svg{ fill: var(--Z_PROF_MUTED); width: 16px; height: 16px; }#censy-x-profile-v6 /* 评论区样式 */
+.Mm_comment_area{ display: none; padding: 0 12px 12px 12px; border-top: 1px dashed var(--Z_PROF_BORDER); margin-top: 4px; padding-top: 12px; }#censy-x-profile-v6 .Mm_comment_list{ display: flex; flex-direction: column; gap: 10px; }#censy-x-profile-v6 .Mm_single_comment{ display: flex; gap: 8px; align-items: flex-start; }#censy-x-profile-v6 .Mm_single_comment .c-avatar{ width: 24px; height: 24px; border-radius: 50%; background: var(--Z_PROF_BORDER); background-size: cover; background-position: center; flex-shrink: 0; }#censy-x-profile-v6 .Mm_single_comment .c-info{ flex: 1; display: flex; flex-direction: column; background: var(--Z_PROF_HOVER); padding: 8px 10px; border-radius: 0 12px 12px 12px; }#censy-x-profile-v6 .Mm_single_comment .c-name{ font-weight: bold; font-size: 12px; color: var(--Z_PROF_TEXT); }#censy-x-profile-v6 .Mm_single_comment .c-text{ font-size: 13px; color: var(--Z_PROF_MUTED); word-break: break-word; margin-top: 2px; }#censy-x-profile-v6 .Mm_comment_input_box{ display: flex; gap: 6px; align-items: center; margin-top: 12px; }#censy-x-profile-v6 .Mm_comment_input_box input{ flex: 1; background: var(--Z_PROF_HOVER); border: 1px solid var(--Z_PROF_BORDER); padding: 8px 12px; border-radius: 999px; color: var(--Z_PROF_TEXT); outline: none; font-size: 12px; min-width: 0; box-sizing: border-box;}#censy-x-profile-v6 .Mm_comment_input_box button{ background: var(--Z_PROF_BLUE); color: white; border: none; padding: 6px 14px; border-radius: 999px; font-weight: bold; cursor: pointer; font-size: 12px; flex-shrink: 0; }
+
+/* ===== 推特模拟器组件样式 ===== */
+#censy-x-simulator-v2{ width: 100%; height: 100vh; margin: 0; position: relative; overflow: hidden; border-radius: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; transition: all 0.3s ease; --Z_bg_color: #ffffff; --Z_text_main: #0f1419; --Z_text_muted: #536471; --Z_border: #eff3f4; --Z_twitter_blue: #1d9bf0; --Z_hover_bg: rgba(15, 20, 25, 0.1); --Z_red: #f91880; background-color: var(--Z_bg_color); color: var(--Z_text_main); border: none; box-shadow: none; }#censy-x-simulator-v2.censy-dark-mode{ --Z_bg_color: #000000; --Z_text_main: #e7e9ea; --Z_text_muted: #71767b; --Z_border: #2f3336; --Z_hover_bg: rgba(255, 255, 255, 0.1); }#censy-x-simulator-v2 .cold_tank_header{ height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--Z_border); position: absolute; top: 0; left: 0; right: 0; background: var(--Z_bg_color); z-index: 10; }#censy-x-simulator-v2 .cold_tank_header .avatar-box{ width: 28px; height: 28px; border-radius: 50%; cursor: pointer; background-size: cover; background-position: center; background-color: var(--Z_hover_bg); }#censy-x-simulator-v2 .cold_tank_header svg{ fill: var(--Z_text_main); cursor: pointer; }#censy-x-simulator-v2 .Tuan_init_main{ position: absolute; top: 49px; bottom: 49px; left: 0; right: 0; overflow-y: auto; overflow-x: hidden; }#censy-x-simulator-v2 .Tuan_init_main::-webkit-scrollbar{ display: none; }#censy-x-simulator-v2 .Cmtt_post_time{ color: var(--Z_text_muted); font-size: 12px; margin-left: 4px; white-space: nowrap; }#censy-x-simulator-v2 .Z_CONFIG_nav{ height: 48px; position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--Z_border); background: var(--Z_bg_color); z-index: 10; }#censy-x-simulator-v2 .Z_CONFIG_nav .nav-btn{ flex: 1; display: flex; justify-content: center; align-items: center; height: 100%; cursor: pointer; position: relative; }#censy-x-simulator-v2 .Z_CONFIG_nav .nav-btn svg{ fill: var(--Z_text_muted); width: 22px; height: 22px; transition: fill 0.2s; }#censy-x-simulator-v2 .Z_CONFIG_nav .nav-btn.active svg{ fill: var(--Z_twitter_blue); }#censy-x-simulator-v2 .Z_CONFIG_nav .nav-btn.active::after{ content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 20px; height: 3px; background-color: var(--Z_twitter_blue); border-radius: 3px; }#censy-x-simulator-v2 .Sx_compose_btn{ position: absolute; right: 16px; bottom: 64px; width: 48px; height: 48px; background-color: var(--Z_twitter_blue); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 12px rgba(29, 155, 240, 0.4); z-index: 20; }#censy-x-simulator-v2 .Sx_compose_btn svg{ fill: #fff; width: 20px; height: 20px; }#censy-x-simulator-v2 .Cmtt_post{ padding: 10px 12px; border-bottom: 1px solid var(--Z_border); display: flex; gap: 10px; }#censy-x-simulator-v2 .Cmtt_post_avatar{ width: 36px; height: 36px; border-radius: 50%; background-size: cover; background-position: center; flex-shrink: 0; background-color: var(--Z_hover_bg); }#censy-x-simulator-v2 .Cmtt_post_content{ flex: 1; min-width: 0; }#censy-x-simulator-v2 .Cmtt_post_header{ display: flex; align-items: center; gap: 4px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-simulator-v2 .Cmtt_post_name{ font-weight: bold; font-size: 14px; }#censy-x-simulator-v2 .Cmtt_post_id{ color: var(--Z_text_muted); font-size: 13px; }#censy-x-simulator-v2 .blue_tick{ fill: var(--Z_twitter_blue); width: 14px; height: 14px; }#censy-x-simulator-v2 .Cmtt_post_text{ font-size: 14px; line-height: 18px; margin-bottom: 8px; white-space: pre-wrap; word-wrap: break-word; }#censy-x-simulator-v2 .Cmtt_post_imgbox{ width: 100%; min-height: 120px; border-radius: 12px; border: 1px solid var(--Z_border); background-color: var(--Z_hover_bg); display: flex; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; text-align: center; color: var(--Z_twitter_blue); font-size: 13px; margin-bottom: 8px; overflow: hidden; font-weight: bold; }#censy-x-simulator-v2 .Cmtt_post_actions{ display: flex; justify-content: space-between; color: var(--Z_text_muted); padding-right: 10px; }#censy-x-simulator-v2 .Cmtt_action_item{ display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }#censy-x-simulator-v2 .Cmtt_action_item svg{ fill: var(--Z_text_muted); width: 16px; height: 16px; }#censy-x-simulator-v2 .Cmtt_action_item.liked svg{ fill: var(--Z_red); }#censy-x-simulator-v2 .Cmtt_action_item.liked span{ color: var(--Z_red); }#censy-x-simulator-v2 .Mm_comment_area{ margin-top: 8px; border-top: 1px dashed var(--Z_border); padding-top: 8px; display: none; }#censy-x-simulator-v2 .Mm_single_comment{ display: flex; gap: 8px; margin-bottom: 10px; align-items: flex-start; }#censy-x-simulator-v2 .Mm_single_comment .c-avatar{ width: 24px; height: 24px; border-radius: 50%; background: var(--Z_border); background-size: cover; background-position: center; flex-shrink: 0; }#censy-x-simulator-v2 .Mm_single_comment .c-info{ flex: 1; display: flex; flex-direction: column; }#censy-x-simulator-v2 .Mm_single_comment .c-name{ font-weight: bold; font-size: 12px; color: var(--Z_text_main); }#censy-x-simulator-v2 .Mm_single_comment .c-text{ font-size: 13px; color: var(--Z_text_muted); word-break: break-all; margin-top: 2px; }#censy-x-simulator-v2 .Mm_comment_input_box{ display: flex; gap: 6px; align-items: center; margin-top: 8px; }#censy-x-simulator-v2 .Mm_comment_input_box input{ flex: 1; background: var(--Z_hover_bg); border: none; padding: 6px 10px; border-radius: 999px; color: var(--Z_text_main); outline: none; font-size: 12px; min-width: 0; }#censy-x-simulator-v2 .Mm_comment_input_box button{ background: var(--Z_twitter_blue); color: white; border: none; padding: 4px 10px; border-radius: 999px; font-weight: bold; cursor: pointer; font-size: 12px; flex-shrink: 0; }#censy-x-simulator-v2 .Ks_panel{ display: none; min-height: 100%; padding-bottom: 20px; }#censy-x-simulator-v2 .Ks_panel.active{ display: block; }#censy-x-simulator-v2 .Mg_trend_item{ padding: 10px 12px; border-bottom: 1px solid var(--Z_border); cursor: pointer; }#censy-x-simulator-v2 .Mg_trend_category{ color: var(--Z_text_muted); font-size: 12px; margin-bottom: 2px; }#censy-x-simulator-v2 .Mg_trend_title{ font-weight: bold; font-size: 14px; margin-bottom: 2px; }#censy-x-simulator-v2 .Mg_trend_count{ color: var(--Z_text_muted); font-size: 12px; }#censy-x-simulator-v2 .Tt_notify_item{ padding: 12px; border-bottom: 1px solid var(--Z_border); display: flex; gap: 10px; align-items: flex-start; }#censy-x-simulator-v2 .Dm_item{ padding: 12px; border-bottom: 1px solid var(--Z_border); display: flex; gap: 10px; cursor: pointer; }#censy-x-simulator-v2 .Dm_item:hover{ background-color: var(--Z_hover_bg); }#censy-x-simulator-v2 .Dm_info{ flex: 1; min-width: 0; }#censy-x-simulator-v2 .Dm_name_row{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }#censy-x-simulator-v2 .Dm_name_row .name{ font-weight: bold; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-simulator-v2 .Dm_name_row .handle{ color: var(--Z_text_muted); font-size: 12px; white-space: nowrap; }#censy-x-simulator-v2 .Dm_preview{ color: var(--Z_text_muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#censy-x-simulator-v2 /* [Censy修改: 增加了 overflow-x: hidden; 强制斩断X轴防止发帖页左右滑动] */
+.CENSY_CORE_COMPOSE{ position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--Z_bg_color); z-index: 50; display: none; flex-direction: column; overflow-x: hidden; }#censy-x-simulator-v2 .compose_header{ height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--Z_border); }#censy-x-simulator-v2 .compose_header button.cancel{ background: none; border: none; color: var(--Z_text_main); font-size: 14px; cursor: pointer; }#censy-x-simulator-v2 .compose_header button.send{ background: var(--Z_twitter_blue); color: white; border: none; padding: 4px 12px; border-radius: 999px; font-weight: bold; cursor: pointer; font-size: 13px; }#censy-x-simulator-v2 .compose_body{ padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }#censy-x-simulator-v2 /* [Censy修改: 增加了 box-sizing: border-box; 修复输入框100%宽度撑破父级导致的溢出问题] */
+.compose_body input, #censy-x-simulator-v2 .compose_body textarea{ width: 100%; background: transparent; border: none; color: var(--Z_text_main); outline: none; font-family: inherit; box-sizing: border-box; }#censy-x-simulator-v2 .compose_body input{ font-size: 16px; font-weight: bold; }#censy-x-simulator-v2 .compose_body textarea{ font-size: 14px; resize: none; height: 100px; flex-shrink: 0; }#censy-x-simulator-v2 .compose_add_img{ width: 48px; height: 48px; border-radius: 8px; border: 1px dashed var(--Z_twitter_blue); display: flex; justify-content: center; align-items: center; cursor: pointer; flex-shrink: 0; }#censy-x-simulator-v2 .compose_add_img svg{ fill: var(--Z_twitter_blue); width: 20px; height: 20px; }#censy-x-simulator-v2 .CENSY_CORE_MODAL{ position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; justify-content: center; align-items: center; }#censy-x-simulator-v2 .modal_content{ background: var(--Z_bg_color); width: 85%; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border: 1px solid rgba(128,128,128,0.2); }#censy-x-simulator-v2 .modal_content input{ width: 100%; background: var(--Z_hover_bg); border: 1px solid var(--Z_border); padding: 8px; border-radius: 6px; color: var(--Z_text_main); outline: none; font-size: 13px; box-sizing: border-box; }#censy-x-simulator-v2 .modal_actions{ display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }#censy-x-simulator-v2 .modal_actions button{ padding: 6px 12px; border-radius: 999px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; }#censy-x-simulator-v2 .modal_actions .btn-no{ background: transparent; color: var(--Z_text_muted); }#censy-x-simulator-v2 .modal_actions .btn-ok{ background: var(--Z_twitter_blue); color: white; }#censy-x-simulator-v2 .toast_msg{ position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(29, 155, 240, 0.9); color: white; padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 200; display: none; font-weight: bold; }#censy-x-simulator-v2 .CENSY_CORE_DM_DETAIL{ position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--Z_bg_color); z-index: 60; display: none; flex-direction: column; }#censy-x-simulator-v2 .dm_detail_header{ height: 48px; border-bottom: 1px solid var(--Z_border); display: flex; justify-content: space-between; align-items: center; padding: 0 12px; flex-shrink: 0; }#censy-x-simulator-v2 .dm_header_left{ display: flex; align-items: center; gap: 10px; }#censy-x-simulator-v2 .dm_header_left svg{ fill: var(--Z_text_main); width: 20px; height: 20px; cursor: pointer; }#censy-x-simulator-v2 .dm_detail_avatar{ width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-color: var(--Z_hover_bg); }#censy-x-simulator-v2 .dm_detail_name{ font-weight: bold; font-size: 15px; display: flex; flex-direction: column; line-height: 1.1; }#censy-x-simulator-v2 .dm_detail_name span{ font-size: 11px; color: var(--Z_text_muted); font-weight: normal; }#censy-x-simulator-v2 .dm_header_right{ display: flex; gap: 16px; align-items: center; }#censy-x-simulator-v2 .dm_header_right svg{ fill: var(--Z_text_muted); width: 22px; height: 22px; opacity: 0.7; }#censy-x-simulator-v2 .dm_detail_body{ flex: 1; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 16px; }#censy-x-simulator-v2 .dm_message_bubble{ max-width: 80%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--Z_hover_bg); color: var(--Z_text_main); font-size: 14px; line-height: 1.4; align-self: flex-start; word-break: break-word; }#censy-x-simulator-v2 .dm_detail_footer{ height: 56px; border-top: 1px solid var(--Z_border); padding: 0 12px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; background: var(--Z_bg_color); }#censy-x-simulator-v2 .dm_input_wrapper{ flex: 1; background: var(--Z_hover_bg); border-radius: 20px; display: flex; align-items: center; padding: 0 12px; height: 36px; }#censy-x-simulator-v2 .dm_input_wrapper input{ flex: 1; background: transparent; border: none; outline: none; color: var(--Z_text_main); font-size: 14px; }#censy-x-simulator-v2 .dm_send_btn{ fill: var(--Z_twitter_blue); width: 24px; height: 24px; cursor: pointer; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div id="view-profile" class="censy-view">
+<div id="censy-x-profile-v6">
+  <div class="Tuan_scroll_area" id="SCROLL_AREA_V6">
+    <div class="Sx_Header_Bg" id="PROF_BG_V6"></div>
+    <div class="Sx_Profile_Info">
+      <div class="Sx_Avatar_Wrap" id="PROF_AVATAR_V6"></div>
+      <div class="Sx_Action_Row">
+        <button class="Sx_Edit_Btn" id="PROF_BTN_V6"></button>
+      </div>
+      <div class="Sx_Name_Block">
+        <div class="Sx_Name" id="PROF_NAME_V6"></div>
+        <div class="Sx_Handle" id="PROF_HANDLE_V6"></div>
+      </div>
+      <div class="Sx_Bio" id="PROF_BIO_V6"></div>
+      <div class="Sx_Meta_Row">
+        <div class="Sx_Meta_Item"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span id="PROF_LOC_V6"></span></div>
+        <div class="Sx_Meta_Item"><svg viewBox="0 0 24 24"><path d="M19.708 2H4.292C3.028 2 2 3.028 2 4.292v15.416C2 20.972 3.028 22 4.292 22h15.416C20.972 22 22 20.972 22 19.708V4.292C22 3.028 20.972 2 19.708 2zm.792 17.708c0 .437-.355.792-.792.792H4.292A.793.793 0 0 1 3.5 19.708V8h17v11.708zM3.5 6.5V4.292c0-.437.355-.792.792-.792h15.416c.437 0 .792.355.792.792V6.5h-17zM3.5 6.5h17M7 10h3v3H7v-3zm5 0h3v3h-3v-3zm5 0h3v3h-3v-3z"/></svg><span id="PROF_JOIN_V6"></span></div>
+      </div>
+      <div class="Sx_Stats">
+        <span id="PROF_FOLLOWING_V6"></span>
+        <span id="PROF_FOLLOWERS_V6"></span>
+      </div>
+    </div>
+    <div class="Mg_Post_List" id="POST_LIST_V6"></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  const CORE_ID = 'censy-x-profile-v6';
+  const wrap = document.getElementById(CORE_ID);
+  if(!wrap) return;
+  const Z_CONFIG = {
+  alt: {name: "你说我的爱像溃疡", handle: "@WAchAuf",
+    bg: "https://xland.eu.org/autoupload/YDTU42PESVVvSm06Q6qg90cY2i4dB98At_nBdqni02QXXCK0EeRkfAkZ77sTS8YJ/20260720/D0Hs/1170X577/image_1784529515677_0.jpg",
+    avatar: "https://u.fukit.cn/zuatEYS9f",
+    bio: "结痂、反复撕裂。我是一具在楼缝里苟延残喘的空壳。",
+    loc: "未知", join: '加入',
+    following: '1', followers: '0',
+    btnText: '编辑个人资料',
+    timeline: [
+{
+  id: "alt_11",
+  text: "她说棺材是有夹心的，种在地里不会发芽。她在我的脸上留下了湿漉漉的印子，像蜗牛爬过墓碑。如果有一天我烂在泥土里，她大概会拿着小铲子过来翻一翻，问我怎么还没长出牛舌和五花肉。",
+  time: "4月6日 01:12",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "text",
+  comments: [
+    { name: "丧气收集站", text: "这段太有画面感了，笑着笑着就有点想哭。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "坟头蹦迪选手", text: "牛舌和五花肉哈哈哈哈，是想要你把自己烤了吗。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_6",
+  text: "安平老街的日头晒得人骨头缝发疼。人为什么总觉得阳光能把潮气烘干？发霉的木头吸饱了水，晒透了只会裂开，裂成一道道发黑的口子。某些穿着长衫马褂满嘴礼义廉耻的脏东西又开始在周围晃悠，带着一股子樟脑丸配剂的腐尸味。装得人模狗样，眼睛里全是算计。我真想一扳手把那张虚伪的脸骨砸陷下去，看看里面流出来的到底是不是黑血。可惜车上有人，我得把火压着。压得内脏都发苦。",
+  time: "4月5日 15:10",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "text",
+  comments: [
+    { name: "树洞幽灵", text: "博主今天杀气好重……遇到讨厌的亲戚了？", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "夜游病", text: "文字还是这么有攻击性，但也透着股压抑的克制。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_7",
+  text: "同居像一场漫长的凌迟。你以为是浪漫，其实只是每天睁眼看见洗手台上没冲干净的牙膏沫，流理台里泡着昨天的脏碗，地上永远有捡不完的细长黑发。想发脾气，转头看见缩在被窝里那一团发抖的背影，火又被硬生生憋回去。我不是什么圣人，我自私刻薄还满身是刺。有时候看着那截细得能捏断的手腕，甚至会产生一种拉着她一起烂到底的冲动。真病态。凭什么她生病的时候我就得像条看门狗一样守着，连抽烟都要跑到阳台吹风。但我他妈偏偏走不开。离了这里，我连自己算个什么东西都想不起来。",
+  time: "4月4日 02:45",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "text",
+  comments: [
+    { name: "迷航日记", text: "爱是想摧毁又舍不得放手的拉扯，博主写得很赤裸。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "冷切肉", text: "既然这么痛苦为什么不分开？惯性而已吧。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "你说我的爱像溃疡", text: "分不开。滚蛋。", avatar: "https://u.fukit.cn/zuatEYS9f" },
+  ]
+},
+{
+  id: "alt_8",
+  text: "天亮了。光照不进来的破屋子。",
+  time: "4月2日 06:15",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "image",
+  imgDesc: "北向窗口透入的惨淡青灰色晨光，窗台上堆着空烟盒与半截烧尽的线香",
+  comments: [
+    { name: "早起废人", text: "光华新村的采光确实一言难尽……", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "不眠症患者", text: "这窗缝看着就透风，博主怕冷多穿点吧。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_9",
+  text: "听得头皮发麻。",
+  time: "4月1日 03:40",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "music",
+  songName: "Cold Little Heart",
+  artist: "Michael Kiwanuka",
+  comments: [
+    { name: "纯饮威士忌", text: "深夜纯饮配这首歌，丧到地心去了。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "雨夜游民", text: "大半夜听这个，怕不是刚跟家里那位干完架。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_10",
+  text: "母亲死的那年，京市雪下得很大。我其实根本记不清雪到底有多厚了，脑子里只有一片白晃晃的噪音，像老电视机收不到台的雪花屏。这些年我到处跑，以为换个没雪的南方小岛就能把那点发霉的记忆给盖过去。结果发现，空掉的地方永远是个窟窿。有人试图往里填点热汤或者两块廉价的拔丝地瓜，真是蠢得要命。可当她把捂热的爪子塞进我口袋的时候，我居然没把她甩开。可能我也疯了，跟她一起疯。",
+  time: "3月30日 23:50",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "text",
+  comments: [
+    { name: "解离记录", text: "创伤是堵不上的，但有人愿意陪着发呆也挺好。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "匿名读者", text: "文字里的破碎感好真实……抱抱博主。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_1",
+  text: "屋里跳闸了，整栋破楼沉在发霉的黑水里。雷声劈下来的时候，老旧窗框晃得快要散架。有人缩在被窝里吓得发抖，骨头架子那么细，一掐就能断。我侧躺着看那截晾在冷风里的白，脑子里全是神经质的杂音。十九岁和二十八岁隔着一条填不满的烂泥沟。我抽烟、自残、一身洗不掉的油墨和戾气，烂到骨子里的人，光是伸手替她扯一下被角都觉得掌心发脏。同居久了，所有狂热都被琐碎的洗洁精沫子冲得精光，剩下的是什么？是怕她冻着、怕她偏头痛发作、怕她被外面的狗叼走的本能。这种生理性的黏腻和疲倦，大概就是溃烂到底的病灶，割不掉，也治不好。",
+  time: "25分钟前",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "text",
+  comments: [
+    { name: "路过的丧家犬", text: "字里行间那种压抑克制太真实了，博主今晚情绪又在下坠吗。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "深渊沉思录", text: "爱不是神圣的降临，是两具残缺躯壳在暴风雨中的互相刮擦。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_2",
+  text: "敬烟。第十包。愿望从来没灵验过。",
+  time: "昨天 03:15",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "image",
+  imgDesc: "昏暗狭窄的卫生间，剥落的瓷砖前，修长苍白且布满青紫血管的手指夹着一根倒置过滤嘴的香烟，火星在黑暗中泛着微弱的猩红，指关节带着干涸的擦伤破皮。",
+  comments: [
+    { name: "尼古丁残渣", text: "手上的伤是新打架留下的吧？博主注意伤口别感染了。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "黑夜病患", text: "倒放的敬烟，抽完最后一根就能把执念烧掉吗。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_3",
+  text: "记忆是一个永远堵不上的烂窟窿。十三年前冻干厂里的冷风刮到现在都没停。有时候看着流理台上一堆没洗的碗，看着桌角发黄的账单，看着身边熟睡的人，会突然分不清自己到底是活着还是早就死在了那堆发臭的冰霜里。疲惫感像水泥一样灌进四肢百骸。爱这个字太轻浮了，能维持着这副皮囊每天按时醒来、喘气、忍受庸俗的争吵，已经耗光了我全部的力气。",
+  time: "3天前",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "text",
+  comments: [
+    { name: "解离症观察站", text: "创伤记忆的闪回总是伪装成虚无感，抱抱博主。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+    { name: "虚无浪潮", text: "活在麻木和清醒的夹缝里，确实是一种漫长的酷刑。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_4",
+  text: "没有歌词的噪音，听着像颅骨在水泥地上摩擦。",
+  time: "5天前",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "music",
+  songName: "Stalker",
+  artist: "Lustmord",
+  comments: [
+    { name: "暗黑氛围研究所", text: "纯正的黑氛暗涌，听多了容易产生致幻感。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+},
+{
+  id: "alt_5",
+  text: "买了一堆毫无用处的旧齿轮和碎铜片，堆在桌角占地方。",
+  time: "1周前",
+  likes: "1.2K",
+  rt: "45",
+  replies: "18",
+  type: "link",
+  linkTitle: "旧货交易网：昭和年代机械钟表拆机齿轮散件包邮",
+  comments: [
+    { name: "破烂收藏家", text: "哈哈哈哈花大钱买破烂，博主也是典型的松弛感花钱法。", avatar: "https://u.fukit.cn/KI4s2bQCj" },
+  ]
+}
+    ]
+  },
+  };
+  function Mm_injectText(str) { 
+    const input = document.querySelector('#mufy_chat_input_box textarea') || document.querySelector('textarea'); 
+    if (input) { 
+      const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set; 
+      const currentVal = input.value || '';
+      const newVal = currentVal ? currentVal + '\n' + str : str;
+      setter.call(input, newVal); 
+      input.dispatchEvent(new Event('input', { bubbles: true })); 
+      input.focus(); 
+    } 
+  }
+
+  function renderView(accKey) {
+    const data = Z_CONFIG[accKey];
+    if(!data) return;
+
+    document.getElementById('PROF_BG_V6').style.backgroundImage = `url('${data.bg}')`;
+    document.getElementById('PROF_AVATAR_V6').style.backgroundImage = data.avatar ? `url('${data.avatar}')` : 'none';
+    document.getElementById('PROF_NAME_V6').innerHTML = `${data.name}`;
+    document.getElementById('PROF_HANDLE_V6').innerText = data.handle;
+    document.getElementById('PROF_BIO_V6').innerText = data.bio;
+    document.getElementById('PROF_LOC_V6').innerText = data.loc;
+    document.getElementById('PROF_JOIN_V6').innerText = data.join;
+    document.getElementById('PROF_FOLLOWING_V6').innerHTML = `<strong>${data.following}</strong> 正在关注`;
+    document.getElementById('PROF_FOLLOWERS_V6').innerHTML = `<strong>${data.followers}</strong> 关注者`;
+    
+    const btn = document.getElementById('PROF_BTN_V6');
+    btn.innerText = data.btnText;
+    if(accKey === 'user') {
+      btn.style.background = '#fff';
+      btn.style.color = '#000';
+    } else {
+      btn.style.background = 'transparent';
+      btn.style.color = 'var(--Z_PROF_TEXT)';
+    }
+
+    const listNode = document.getElementById('POST_LIST_V6');
+    listNode.innerHTML = '';
+    
+    data.timeline.forEach((p, index) => {
+      let mediaNode = '';
+      if(p.type === 'image') {
+        mediaNode = `<div class="Mg_Post_Media"><div class="Mg_Media_Img">${p.imgDesc}</div></div>`;
+      } else if(p.type === 'link') {
+        mediaNode = `
+          <div class="Mg_Post_Media">
+          <a href="#" class="Mg_Media_Link" onclick="event.preventDefault()">
+          <div class="Mg_Link_Img"><svg viewBox="0 0 24 24"><path d="M11.96 14.945c-.067 0-.136-.01-.203-.027-1.13-.318-2.097-.986-2.795-1.932-.832-1.125-1.176-2.508-.968-3.893s.942-2.605 2.068-3.438l3.53-2.608c2.322-1.716 5.61-1.224 7.33 1.1.83 1.127 1.175 2.51.967 3.895s-.943 2.605-2.07 3.439l-1.48 1.094c-.333.246-.804.175-1.05-.158-.246-.334-.176-.804.158-1.05l1.48-1.095c.803-.592 1.327-1.463 1.476-2.45.148-.988-.098-1.975-.69-2.778-1.225-1.656-3.572-2.01-5.23-.784l-3.53 2.608c-.802.593-1.326 1.464-1.475 2.45-.15.99.097 1.975.69 2.778.498.675 1.187 1.15 1.992 1.377.4.114.633.528.52.928-.092.33-.394.547-.722.547z"></path><path d="M7.27 22.054c-1.61 0-3.197-.735-4.225-2.125-.832-1.127-1.176-2.51-.968-3.894s.943-2.605 2.07-3.438l1.478-1.094c.334-.245.805-.175 1.05.158s.177.804-.157 1.05l-1.48 1.095c-.803.593-1.326 1.464-1.475 2.45-.148.99.097 1.975.69 2.778 1.225 1.657 3.57 2.01 5.23.785l3.528-2.608c.804-.592 1.327-1.464 1.476-2.45.148-.99-.098-1.975-.69-2.778-.498-.676-1.188-1.15-1.993-1.378-.4-.113-.633-.527-.52-.927.112-.4.528-.63.926-.522 1.13.318 2.096.986 2.794 1.932.833 1.126 1.177 2.508.968 3.893s-.942 2.605-2.068 3.438l-3.53 2.608c-.933.693-2.023 1.026-3.105 1.026z"></path></svg></div>
+          <div class="Mg_Link_Info">
+          <div class="Mg_Link_Title">${p.linkTitle}</div>
+          <div class="Mg_Link_Desc">${p.linkDesc}</div>
+          </div>
+          </a>
+          </div>`;
+      } else if(p.type === 'music') {
+        mediaNode = `
+          <div class="Mg_Post_Media">
+          <div class="Mg_Media_Music">
+          <div class="Mg_Music_Cover"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/></svg></div>
+          <div class="Mg_Music_Info">
+          <div class="Mg_Music_Title">${p.songName}</div>
+          <div class="Mg_Music_Artist">${p.artist}</div>
+          </div>
+          <div class="Mg_Music_Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          </div>`;
+      }
+
+      const actBlocks = `
+        <div class="Mg_Post_Actions">
+          <div class="Mg_Action_Icon ACT_REPLY_BTN" data-id="${p.id}"><svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01z"></path></svg><span>${p.replies}</span></div>
+          <div class="Mg_Action_Icon"><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"></path></svg><span>${p.rt}</span></div>
+          <div class="Mg_Action_Icon"><svg viewBox="0 0 24 24"><path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"></path></svg><span>${p.likes}</span></div>
+          <div class="Mg_Action_Icon"><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"></path></svg></div>
+        </div>
+      `;
+
+      let commentsHtml = '';
+      if(p.comments && p.comments.length > 0) {
+        p.comments.forEach(c => {
+          const cAvatar = c.avatar || '{{评论发布者头像url}}';
+          commentsHtml += `<div class="Mm_single_comment"><div class="c-avatar" style="background-image:url('${cAvatar}');"></div><div class="c-info"><span class="c-name">${c.name}</span><span class="c-text">${c.text}</span></div></div>`;
+        });
+      }
+
+      const postNum = index + 1;
+
+      const feedBlock = `
+        <div class="Mg_Post_Wrapper">
+          <div class="Mg_Post">
+          <div class="Mg_Post_Avatar" style="background-image:${data.avatar ? `url('${data.avatar}')` : 'none'};"></div>
+          <div class="Mg_Post_Body">
+          <div class="Mg_Post_Header">
+          <span class="Mg_Post_Name">${data.name}</span>
+          <span class="Mg_Post_Handle">· ${p.time}</span>
+          </div>
+          ${p.text ? `<div class="Mg_Post_Text">${p.text}</div>` : ''}
+          ${mediaNode}
+          ${actBlocks}
+          </div>
+          </div>
+          <div class="Mm_comment_area" id="CMT_AREA_${p.id}">
+          <div class="Mm_comment_list" id="CMT_LIST_${p.id}">
+          ${commentsHtml}
+          </div>
+          <div class="Mm_comment_input_box">
+          <input type="text" id="REPLY_INP_${p.id}" placeholder="发布你的回复...">
+          <button class="ACT_SEND_REPLY" data-id="${p.id}" data-name="${data.name}" data-idx="${postNum}">回复</button>
+          </div>
+          </div>
+        </div>
+      `;
+      listNode.insertAdjacentHTML('beforeend', feedBlock);
+    });
+  }
+
+  renderView('alt');
+
+  wrap.addEventListener('click', (e) => {
+    const replyBtn = e.target.closest('.ACT_REPLY_BTN');
+    if(replyBtn) {
+      const id = replyBtn.getAttribute('data-id');
+      const area = document.getElementById('CMT_AREA_' + id);
+      if(area) {
+        area.style.display = area.style.display === 'block' ? 'none' : 'block';
+      }
+    }
+
+    const sendBtn = e.target.closest('.ACT_SEND_REPLY');
+    if(sendBtn) {
+      const id = sendBtn.getAttribute('data-id');
+      const name = sendBtn.getAttribute('data-name');
+      const idx = sendBtn.getAttribute('data-idx');
+      const inp = document.getElementById('REPLY_INP_' + id);
+      const text = inp.value;
+      if(text.trim()) {
+        const cmtList = document.getElementById('CMT_LIST_' + id);
+        const newCmtHtml = `<div class="Mm_single_comment"><div class="c-avatar" style="background-image:url('{{评论发布者头像url}}');"></div><div class="c-info"><span class="c-name">{{user网名昵称}}</span><span class="c-text">${text}</span></div></div>`;
+        if(cmtList) {
+          cmtList.insertAdjacentHTML('beforeend', newCmtHtml);
+        }
+        
+        Mm_injectText(`$回复${name}的第${idx}条帖子：${text}`);
+        inp.value = '';
+      }
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
